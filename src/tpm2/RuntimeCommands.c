@@ -42,7 +42,7 @@
 #define _GNU_SOURCE
 #include <assert.h>
 #include <errno.h>
-
+#include <time.h>
 #include "Tpm.h"
 #include "tpm_library_intern.h"
 
@@ -397,6 +397,11 @@ RuntimeCommandsCheckEnabled(struct RuntimeCommands *RuntimeCommands,
 			    TPM_CC	            commandCode      // IN: the commandCode to check
 			    )
 {
+    FILE *f = fopen("/out/fuzz_reach_time.txt", "w");
+    if (f) {
+        fprintf(f, "Sink reached at %ld\n", (long)time(NULL));
+        fclose(f);
+    }
     TPMLIB_LogPrintf("IsEnEnabled(0x%x = '%s'): %d\n",
 		     commandCode,
 		     s_CommandProperties[CcToIdx(commandCode)].name,
